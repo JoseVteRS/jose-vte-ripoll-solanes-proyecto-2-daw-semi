@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto</title>
+</head>
+<body>
+
+<main>
+    <section id="inicio">
+        <p>¡Hola!</p>
+        <p>pulsa <kbd>Ctrl + F10</kbd> para continuar</p>
+        <p>o espera 5 segundos</p>
+    </section>
+
+    <section id="login">
+        <p>Iniciar sesión</p>
+        <form id="formLogin">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required>
+            <p id="mensajeError"></p>
+            <button type="submit">Iniciar sesión</button>
+        </form>
+    </section>
+
+    <section id="bienvenida">
+        <p>Hola, <span id="correoUsuario"></span></p>
+        <!-- Contenedor para la fecha/hora -->
+        <div id="infoUltimoAcceso">
+            <p>La última vez que entraste fue el <span id="fechaUltimoAcceso"></span> a las <span id="horaUltimoAcceso"></span></p>
+        </div>
+        <div id="mensajePrimerAcceso">
+            <p>Es tu primera vez aquí.</p>
+        </div>
+
+        <div>
+            <button id="cuestionario" disabled>Cuestionario</button>
+            <button id="preguntas">Preguntas</button>
+        </div>
+    </section>
+
+    <section id="pantalla-preguntas">
+        <div>
+            <h3>Nueva Pregunta</h3>
+            <form id="formPregunta">
+                <div>
+                    <label for="textoPregunta">Pregunta:</label>
+                    <input type="text" id="textoPregunta" required>
+                </div>
+                
+                <div>
+                    <label>Respuesta correcta:</label>
+                    <input type="radio" id="respVerdadero" name="respuesta" value="Verdadero" checked>
+                    <label for="respVerdadero">Verdadero</label>
+                    <input type="radio" id="respFalso" name="respuesta" value="Falso">
+                    <label for="respFalso">Falso</label>
+                </div>
+
+                <div>
+                    <label for="puntuacion">Puntuación:</label>
+                    <input type="number" id="puntuacion" min="0" required>
+                </div>
+
+                <div>
+                    <button type="button" id="btnAtras">Atrás</button>
+                    <button type="submit" id="btnGrabar">Grabar</button>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <h3>Listado de Preguntas</h3>
+            <table id="tablaPreguntas">
+                <thead>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Respuesta</th>
+                        <th>Puntuación</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las filas se añadirán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+    
+<script src="./scripts.js"></script>
+</body>
+</html>
